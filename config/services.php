@@ -25,6 +25,16 @@ return [
     'client_id' => env('GOOGLE_CLIENT_ID'),
     ],
 
+    'brevo' => [
+    'key' => env('BREVO_API_KEY'),
+    'from_address' => env('MAIL_FROM_ADDRESS'),
+    'from_name' => env('MAIL_FROM_NAME', 'DBalance'),
+    ],
+
+    'frontend' => [
+    'url' => env('FRONTEND_URL'),
+    ],
+
     'postmark' => [
         'token' => env('POSTMARK_TOKEN'),
     ],

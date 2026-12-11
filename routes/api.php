@@ -5,6 +5,7 @@ use App\Http\Controllers\IngresoController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\GoogleAuthController;
+use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\PresupuestoController;
 use Illuminate\Http\Request;
 
@@ -22,7 +23,8 @@ use Illuminate\Http\Request;
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/auth/google', [GoogleAuthController::class, 'login']);
-Route::post('/password/email', [AuthController::class, 'sendResetLinkEmail']); // Nueva ruta para restablecimiento
+Route::post('/password/email', [PasswordResetController::class, 'enviarEnlace'])->middleware('throttle:5,1');
+Route::post('/password/reset', [PasswordResetController::class, 'restablecer'])->middleware('throttle:10,1');
 
 // 2. Rutas Protegidas (requieren autenticación Sanctum)
 Route::middleware('auth:sanctum')->group(function () {
